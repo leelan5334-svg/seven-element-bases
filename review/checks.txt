@@ -1,0 +1,39 @@
+Fresh run on 2026-12-28 UTC. Selected complete status lines.
+PASS Lean seed table agrees with the 22 source rows.
+PASS witnesses.csv agrees, all columns checked without overwriting it.
+PASS 22 ranges, 202 orders, 26 distinct seeds verified by two methods.
+PASS 22 printed rows, 26 distinct seeds, 202 orders, all minima and minimizers.
+PASS printed table matches every seed, order allocation and range in the CSV.
+PASS separate example at h = 25, 26, 27 and all quoted thresholds.
+PASS four-element factor and quotient comparison 66627 < 67600.
+PASS radix comparison at r = 35.
+PASS 26 Lean modules, 84 axiom reports, allowed subset of [propext, Classical.choice, Quot.sound].
+PASS all integer extremal seven-element bases, every h >= 2; diameter <= 6*h^5.
+Finished UTC 2026-12-28T13:33:18+00:00
+PASS leanexport after 8.26 s
+Export format 3.1.0. 72271350 bytes. SHA256 63a926806c888353bd8c77391fa10f7e531d35fec4aa92740292948eac7c7a45
+PASS leanchecker after 16.91 s
+PASS nanoda_bin after 3.06 s
+PASS lean4lean after 12.45 s
+PASS leanchecker-paranoid after 10.34 s
+PASS con-ron after 54.94 s
+PASS con-leche after 5.19 s
+PASS all requested checkers on the named export.
+PASS all 84 requested theorems exist exactly once in the original export.
+PASS negative control rejected by leanchecker, exit 1, 6.17 s
+PASS negative control rejected by nanoda_bin, exit 101, 3.03 s
+PASS negative control rejected by lean4lean, exit 1, 9.52 s
+PASS negative control rejected by leanchecker-paranoid, exit 1, 7.33 s
+PASS negative control rejected by con-ron, exit 1, 75.03 s
+PASS negative control rejected by con-leche, exit 1, 8.36 s
+PASS original export unchanged.
+PASS SHA256SUMS for 55 listed files.
+PDF SHA256 7695b0ff200ae512e358f692950f128b2f988e84e2592bb805ae4bf7c26714ca
+PASS all 22 PDF rows on page 4, all 26 distinct seeds, 202 orders, 16 CSV fields per order.
+PASS extended factors checked by complete interval enumeration: 140 distinct (set,order) pairs, 2417347 multiplicity vectors.
+PASS first gaps for the separate 25/26/27 example: 129784 149097 168410
+PASS independent seven-element product at order 26. Direct first gap 67826 claimed lower bound 67600.
+PASS all 18 historical order-8-to-25 examples by separate multiplicity enumeration.
+PASS threshold cross-check for 7140 parameter pairs (illustrative, not the general proof).
+PASS radix-tail polynomial coefficients (increasing powers): 2994893160 13901378076 1923928020 107808360 3029760 42624 240
+PASS checks used no bitset or minimum-coin recurrence. Large products verified via both factors.

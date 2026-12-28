@@ -1,0 +1,28 @@
+[
+  {
+    "file": "Nathanson-2605.26425v3.pdf",
+    "url": "https://arxiv.org/pdf/2605.26425v3",
+    "page": "https://arxiv.org/abs/2605.26425v3",
+    "sha256": "0ae997392c3ccfc6706ba43ccba3908c97d30802dac056832a2d510b265f4af2"
+  },
+  {
+    "file": "Schubr-ed1.pdf",
+    "url": "https://research.luminaryoddities.org/LO-2026-0703/v/1/files/diameters_extremal_additive_h_bases_ed1.pdf",
+    "mirror": "https://zenodo.org/records/25541725/files/diameters_extremal_additive_h_bases_ed1.pdf?download=1",
+    "page": "https://doi.org/10.5281/zenodo.25541725",
+    "sha256": "287426c0b46a9ba56ad5f0521cf9c21f8aad91a7ef29d03257461bfeca0b8622"
+  },
+  {
+    "file": "Schubr-ed1-package.zip",
+    "url": "https://research.luminaryoddities.org/LO-2026-0703/v/1/files/diameters_extremal_additive_h_bases_ed1_package.zip",
+    "mirror": "https://zenodo.org/records/25541725/files/diameters_extremal_additive_h_bases_ed1_package.zip?download=1",
+    "page": "https://doi.org/10.5281/zenodo.25541725",
+    "sha256": "ca41fcf27ea875e757755bafe04b4fdb6e8f4f93189cbe2604eff472d059bbaf"
+  },
+  {
+    "file": "Challis-Robinson-2010.pdf",
+    "url": "https://cs.uwaterloo.ca/journals/JIS/VOL13/Challis/challis6.pdf",
+    "page": "https://cs.uwaterloo.ca/journals/JIS/VOL13/Challis/challis6.html",
+    "sha256": "088934f8ebc0a727c1c39a437666184dbba9e825d02d8d086a890f6f9dc3cc05"
+  }
+]

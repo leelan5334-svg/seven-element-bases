@@ -1,0 +1,10 @@
+PDF SHA256 7695b0ff200ae512e358f692950f128b2f988e84e2592bb805ae4bf7c26714ca
+PASS all 22 PDF rows on page 4, all 26 distinct seeds, 202 orders, 16 CSV fields per order.
+PASS extended factors checked by complete interval enumeration: 140 distinct (set,order) pairs, 2417347 multiplicity vectors.
+Minimum margin (value, order): (3, 2) (3784, 60)
+PASS first gaps for the separate 25/26/27 example: 129784 149097 168410
+PASS independent seven-element product at order 26. Direct first gap 67826 claimed lower bound 67600.
+PASS all 18 historical order-8-to-25 examples by separate multiplicity enumeration.
+PASS threshold cross-check for 7140 parameter pairs (illustrative, not the general proof).
+PASS radix-tail polynomial coefficients (increasing powers): 2994893160 13901378076 1923928020 107808360 3029760 42624 240
+PASS checks used no bitset or minimum-coin recurrence. Large products verified via both factors.

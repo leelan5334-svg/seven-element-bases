@@ -1,0 +1,28 @@
+Export roots: MainAudit Audit Examples
+Explicit targets (84): Nathanson19.zero_padding Nathanson19.threshold_step Nathanson19.threshold_26 Nathanson19.bounded_of_certificate Nathanson19.Original.gaps_25_to_27 Nathanson19.Original.gap_small_product Nathanson19.Original.gap_table_26 Nathanson19.Original.numbers_26_27 Nathanson19.Original.table_minima Nathanson19.Original.example_60 Nathanson19.exists_extremal Nathanson19.exists_flatPattern_of_unbounded Nathanson19.full_sum_swap Nathanson19.FlatPattern.no_constant_block Nathanson19.FlatPattern.three_levels Nathanson19.Packing.three_height_bound Nathanson19.bounded_of_packing Nathanson19.pairCap_seven Nathanson19.Bits.reach_iff Nathanson19.Bits.sound Nathanson19.witness26 Nathanson19.bounded_26 Nathanson19.nextTarget_proved Nathanson19.Covers.prolong Nathanson19.Covers.product Nathanson19.HasInterval.radix Nathanson19.sevenSeeds_valid Nathanson19.sevenRows_cover Nathanson19.seven_finite Nathanson19.seven_tail Nathanson19.seven_interval Nathanson19.seven_rigid Nathanson19.seven_bounded Nathanson19.FlatPattern.non_midpoint Nathanson19.Packing.period_bound Nathanson19.FlatPattern.sharp_bound Nathanson19.bounded_of_sharp Nathanson19.Packing.mixed_encoding Nathanson19.Packing.code_bound Nathanson19.isEmpty_flatPattern_of_bounded Nathanson19.adjacent_matrix Nathanson19.DifferenceDet.det_bound Nathanson19.DifferenceDet.solution_bound Nathanson19.effective_bound Nathanson19.diameter_lower Nathanson19.diameter_upper Nathanson19.seven_diameter Nathanson19.seven_box Nathanson19.seven_extremals_finite Nathanson19.seven_classification Nathanson19.simplex_estimate Nathanson19.pairCap_coarse Nathanson19.radix_beats_diameter Nathanson19.eventual_bounded Nathanson19.eventual_endpoint Nathanson19.small_factor Nathanson19.small_capacity Nathanson19.bounded_26_small Nathanson19.Adjacent.select_rows_with Nathanson19.DifferenceDet.det_bound_rows Nathanson19.Relations.mixed_bound Nathanson19.Relations.complete_bound Nathanson19.relation_bound Nathanson19.Original.block_lemma Nathanson19.Original.packing_formulas Nathanson19.Original.seven_threshold Nathanson19.Original.full_relations Nathanson19.Original.uniform_lower Nathanson19.Original.seven_scale Nathanson19.Original.word_iff Nathanson19.Original.through_iff Nathanson19.Original.available_lt Nathanson19.Original.endpoint_max Nathanson19.Original.endpoint_exists Nathanson19.Original.best_iff Nathanson19.Original.exact_iff Nathanson19.Original.mem_spectrum Nathanson19.Original.finite_iff Nathanson19.Original.seven_original Nathanson19.Original.effective_original Nathanson19.Original.eventual_original Nathanson19.Original.recurrence_closed Nathanson19.Original.two_tag_comparison Nathanson19.Original.three_tag_comparison
+Allowed axioms in project and NanoDa: propext, Classical.choice, Quot.sound.
+PASS leanexport after 4.41 s
+Export format 3.1.0. 72271350 bytes. SHA256 63a926806c888353bd8c77391fa10f7e531d35fec4aa92740292948eac7c7a45
+Checking leanchecker
+Lean default kernel accepts the solution
+PASS leanchecker after 7.92 s
+Checking nanoda_bin
+
+PASS nanoda_bin after 2.73 s
+Checking lean4lean
+checked 13197 declarations
+PASS lean4lean after 11.52 s
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+PASS leanchecker-paranoid after 9.30 s
+Checking con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 13196 declarations (--verified)
+PASS con-ron after 49.05 s
+Checking con-leche
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 13196 declarations (--verified)
+PASS con-leche after 4.45 s
+PASS all requested checkers on the named export.

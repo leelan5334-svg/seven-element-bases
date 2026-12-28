@@ -1,0 +1,17 @@
+PASS all 84 requested theorems exist exactly once in the original export.
+Axiom declarations in closure: Classical.choice, Quot.sound, propext
+Unchanged positive export SHA256 63a926806c888353bd8c77391fa10f7e531d35fec4aa92740292948eac7c7a45
+Control: only the proof of Nathanson19.seven_classification replaced by its type (not a proof) in the second copy.
+PASS negative control rejected by leanchecker, exit 1, 4.84 s
+Nathanson19.seven_classification': (kernel) declaration type mismatch, 'Nathanson19.seven_classification' has type   Prop but it is expected to have type   ∀ (h : Nat),     LE.le 2 h →       And (Set.ofPred fun A => Nathanson1
+PASS negative control rejected by nanoda_bin, exit 101, 2.78 s
+thread 'thread_1' (11020) panicked at src\tc.rs:955:71: assertion failed: self.def_eq(u, v) note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace  thread 'main' (18764) panicked at src\tc.rs:173:26: A t
+PASS negative control rejected by lean4lean, exit 1, 6.52 s
+Nathanson19.seven_classification: (kernel) declaration type mismatch, 'Nathanson19.seven_classification' has type   [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]   Prop
+PASS negative control rejected by leanchecker-paranoid, exit 1, 5.89 s
+Nathanson19.seven_classification': (kernel) declaration type mismatch, 'Nathanson19.seven_classification' has type   Prop but it is expected to have type   forall (h : Nat), (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 2 (ins
+PASS negative control rejected by con-ron, exit 1, 48.59 s
+ons they ground: Nat.mul._f, Nat.mul con-ron: rejected: type mismatch in declaration [at thm Nathanson19.seven_classification, fold position 12921] (--verified) t=48.522s
+PASS negative control rejected by con-leche, exit 1, 3.89 s
+ns they ground: Nat.mul._f, Nat.mul con-leche: invalid: type mismatch in theorem Nathanson19.seven_classification [at theorem Nathanson19.seven_classification, fold position 12921] (--verified) t=3.8s
+PASS original export unchanged.

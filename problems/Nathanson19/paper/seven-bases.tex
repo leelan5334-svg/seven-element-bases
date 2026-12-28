@@ -1,0 +1,695 @@
+% This source is self-contained. Compile twice with XeLaTeX or once with Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=27mm,bottom=27mm,left=28mm,right=28mm,
+            headheight=14pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{183A50}
+\definecolor{links}{HTML}{165A72}
+\definecolor{muted}{HTML}{4E626E}
+\hypersetup{pdftitle={Diameters of extremal seven-element additive bases},
+  pdfsubject={Extremal integer h-bases and representation patterns},
+  pdfauthor={},linkcolor=links,citecolor=links,urlcolor=links}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\scshape Extremal seven-element additive bases}
+\fancyhead[R]{\small\color{muted}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\renewcommand{\arraystretch}{1.10}
+\emergencystretch=1.2em
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\mv}{m^{\flat}_h(k)}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rowdata}[7]{#1 & #2 & #3 & #4 & $#5$ & #6 & #7\\}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{muted}Research note\quad $\cdot$ \quad 27 December 2026\par}
+\vspace{11pt}
+{\LARGE\bfseries\color{ink}Diameters of extremal seven-element\\[3pt] additive bases\par}
+\end{center}
+\vspace{2pt}
+\begin{quotation}\small
+\noindent\textbf{Abstract.}
+For each $h\ge2$, consider the seven-element sets of integers whose
+$h$-fold sumsets contain the longest interval starting at zero.
+There are only finitely many such sets, and every one of them has
+diameter of order $h^5$. This settles the remaining orders in the
+seven-element finiteness problem. A modular exchange rules out any
+fixed total number of summands from a proper nonempty part of an
+extremal set. Two counting arguments then bound the size of a
+rank-deficient representation pattern. For $k\ge2$, whenever extremal
+diameters are bounded, consecutive representations give the bound
+$(k-1)h^{k-2}$ for the original sets. In particular, for $h\ge(k-1)^k$
+each diameter is at most the optimal interval endpoint. Lean checks
+the main results and the finite certificate.
+\end{quotation}
+
+\section{The diameter problem}\label{sec:intro}
+For $h,k\ge2$ and $A\subset\Z$ of size $k$, let $hA$ consist of all sums of
+exactly $h$ elements of $A$, with repetitions allowed. All intervals below
+are intervals of integers, and $\N=\{0,1,2,\ldots\}$. Put
+\[
+ L_h(A)=\max\{L\in\N:[0,L)\subseteq hA\},\qquad
+ M_h(k)=\max_{|A|=k}L_h(A).
+\]
+Here $L_h(A)$ counts integers and is zero if $0\notin hA$.
+Since $|hA|\le k^h$, the maximum $M=M_h(k)$ exists. The set
+$\{0,\ldots,k-1\}$ gives $M\ge h(k-1)+1$. Call $A$ \emph{extremal}
+if $L_h(A)=M$. Thus $M-1=\mv$ in Nathanson's notation.
+We study finiteness and growth for the integer version of his
+Problem~19 \cite[p.~16]{N}, concerning
+\[
+ D_h(k)=\{\diam A:|A|=k,\ L_h(A)=M\},\qquad
+ \diam A=\max A-\min A .
+\]
+Neither $0\in A$ nor nonnegativity of the elements is assumed.
+
+\begin{theorem}\label{thm:seven}
+For every $h\ge2$ the family of extremal seven-element sets of integers
+is nonempty and finite. Every member $A$ satisfies
+\begin{equation}\label{eq:seven}
+ \bigl(\floor{h/6}+1\bigr)^6 \le h\diam A+1,
+ \qquad \diam A\le 6h^5 .
+\end{equation}
+In particular, $h^5/93312<\diam A\le6h^5$ uniformly over all such $A$.
+\end{theorem}
+
+Schubr \cite[Theorems 1.1 and 1.2]{S} proved finiteness for $k\le6$, for
+$k=7$ with $h\le7$ or $h\ge173$, and for all sufficiently large $h$ for each
+fixed $k$. His criterion for boundedness is a rank condition on choices
+of representations. A rank defect puts the count vectors in a common
+hyperplane. We show that extremality excludes the hyperplanes on which
+the total count from a proper block is fixed. The resulting saving in
+the number of possible vectors suffices for the remaining orders $8\le h\le172$.
+
+There is also a quantitative consequence for every cardinality. In
+Theorem~\ref{thm:effective} we obtain $\diam A\le(k-1)h^{k-2}$ whenever
+$D_h(k)$ is finite. Corollary~\ref{cor:eventual} gives an explicit range
+in which $\diam A\le\mv$, as asked in \cite[Question 2]{S}.
+Proposition~\ref{prop:relations} refines the bound in the presence of
+short additive equalities. The exact set $D_h(7)$ remains to be determined.
+
+\newpage
+\section{A restriction on representation counts}\label{sec:patterns}
+Order the elements of an extremal set as $a=(a_1,\ldots,a_k)$. For each
+$0\le m<M$, choose one row $x(m)\in\N^k$ with
+\begin{equation}\label{eq:pattern}
+ \one\cdot x(m)=h,\qquad a\cdot x(m)=m.
+\end{equation}
+Call this choice a \emph{pattern}. It is \emph{flat} if there exists
+$0\ne u\in\Z^k$ with $u\cdot x(m)=0$ for all $m$. Otherwise its rows
+span $\mathbb Q^k$ and we call it \emph{rigid}.
+
+\paragraph{The pattern criterion \cite[\S2]{S}.}
+A set of fewer than $k$ elements covering $[0,M)$ would be nonempty.
+For any element $b$ of the set, adjoining $M-(h-1)b$ and padding to
+size $k$ would cover $[0,M+1)$, a contradiction.
+Consequently each coordinate is used in some row, and every integral
+solution of~\eqref{eq:pattern} for $a$ has distinct entries.
+
+A flat pattern gives solutions $a+Nu$ for all $N\in\Z$. A nonzero
+constant vector cannot annihilate the rows, so some $u_i-u_j$ is nonzero.
+The distance between entries $i$ and $j$ is then unbounded as $N$ varies.
+Conversely, there are only finitely many patterns for fixed $h,k$, and a
+rigid pattern determines $a$ uniquely. Thus $D_h(k)$ is finite exactly when
+all extremal patterns are rigid.
+
+\begin{lemma}\label{lem:blocks}
+For any pattern of an extremal set and any nonempty proper set of indices
+$I$, the count $\sum_{i\in I}x_i(m)$ varies with $m$.
+\end{lemma}
+\begin{proof}
+Suppose it is the constant $\alpha$, and put $\beta=h-\alpha$.
+Let $P,Q$ be the images of the two parts of $A$ in $G=\Z/h\Z$.
+As $M\ge h$, we have $\alpha P+\beta Q=G$, with $0P=0Q=\{0\}$.
+Add the $h$ labelled factors successively to $\{0\}$. Their nonemptiness
+ensures nondecreasing sizes, so $h$ steps in a group of size $h$ force
+$|T+X|=|T|$ at some step. Then $T+X=T+x$ for each $x\in X$.
+Replace that factor by a singleton $\{y\}$ from the opposite part.
+The final sumset is translated by $y-x$, so remains $G$, even if the
+two parts share residues.
+
+Thus there is an integer sum $w\equiv M\pmod h$ using $\alpha+1$
+or $\alpha-1$ terms from $I$. Add $\beta N$ to each $a_i$ in $I$ and
+subtract $\alpha N$ from each remaining entry. The chosen rows are
+unchanged in value, while $w$ changes by $\pm hN$. Choose $N\in\Z$
+to reach $M$. This contradicts extremality, padding to size $k$ if needed.
+\end{proof}
+
+\begin{proposition}\label{prop:packing}
+If an extremal pattern is flat and $k\ge3$, then
+\begin{equation}\label{eq:pack}
+ 2M\le \binom{h+k-2}{k-2}+\binom{h+k-3}{k-3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $u$ be a nonzero annihilator of the pattern. If $u$ took exactly two
+values, the equations for $u\cdot x$ and $\one\cdot x$ would force a
+constant count on one part, contrary to Lemma~\ref{lem:blocks}. As $u$
+cannot be constant, choose $u_i<u_j<u_r$. For a row
+$x=x(m)$ use each tag $t\in\{0,1\}$ with $t\le x_j$. Move all $x_i$
+units at $i$ and $t$ units at $j$ to $r$. The resulting row $y$ satisfies
+\[
+ y_i=0,\qquad u\cdot y=(u_r-u_i)x_i+(u_r-u_j)t .
+\]
+Since $0<u_r-u_j<u_r-u_i$, division by $u_r-u_i$ recovers $x_i$ and
+the tag, hence $x$ and $m$. Let $b$ count the rows with $x_j=0$. The
+$2M-b$ tagged images are distinct weak compositions of $h$ on $k-1$
+coordinates. The $b$ rows with just one tag give images omitting both
+$i$ and $j$. Stars and bars therefore gives
+\[
+ 2M-b\le\binom{h+k-2}{k-2},\qquad
+ b\le\binom{h+k-3}{k-3}.\qedhere
+\]
+\end{proof}
+
+\newpage
+\section{Seven elements}\label{sec:seven}
+For $k=7$, the right side of~\eqref{eq:pack} is
+$(h+1)(h+2)(h+3)(h+4)(h+10)/120$. Put
+\begin{equation}\label{eq:threshold}
+ B(h)=\floor{\frac{(h+1)(h+2)(h+3)(h+4)(h+10)}{240}} .
+\end{equation}
+We need only exhibit a set of at most seven integers covering more than
+$B(h)$ consecutive integers starting at zero. If necessary, enlarge the
+set to size seven.
+
+\paragraph{The case $h=26$.}
+The order-$25$ row of Challis and Robinson \cite[p.~14]{CR}, with zero adjoined,
+gives
+\[
+ A=\{0,1,19,157,896,5656,19313\},\qquad [0,129784)\subseteq25A .
+\]
+Taking the union of this interval and its translate by $19313$ yields
+$[0,149097)\subseteq26A$. In fact $149097\notin26A$. This length exceeds
+both $B(26)=98658$ and Schubr's earlier threshold $R(26,7)=146160$
+\cite[Corollary 3.2]{S}. The same published table already beats his threshold
+for $8\le h\le25$. At $h=27$ the displayed set reaches length $168410$,
+short of $R(27,7)=173971$ but above $B(27)=116420$.
+Section~\ref{sec:comparison} gives the exact comparison of the thresholds.
+Table~\ref{tab:seeds} uses a different seed throughout $24\le h\le30$,
+giving length $134871$ at $h=26$. None of these lengths is claimed optimal.
+
+\begin{proposition}\label{prop:seven}
+For every $h\ge2$ one has $M_h(7)>B(h)$. Hence all extremal patterns
+at cardinality seven are rigid.
+\end{proposition}
+\begin{proof}
+First suppose $h\ge204$ and set $r=\floor{h/6}+1\ge35$. The set
+$\{0,1,r,r^2,r^3,r^4,r^5\}$ covers $[0,r^6)$ at order $h$, by the
+six-digit base-$r$ expansion and $6(r-1)\le h$. Since $h+1\le6r$, it suffices
+to prove
+\begin{equation}\label{eq:tail}
+ 6r(6r+1)(6r+2)(6r+3)(6r+9)<240r^6 .
+\end{equation}
+After division by $r^5$ the left side decreases and the right side
+increases. At $r=35$ the difference before division is $2\,994\,893\,160$
+in favor of the right side.
+
+For the remaining orders, a \emph{seed} $(A,t,L)$ consists of a nonnegative
+set containing $0$, with $L\ge1$, $[0,L)\subseteq tA$ and $d=\max A\le L$. At
+any order $p\ge t$ the same set covers an interval of length
+\begin{equation}\label{eq:extend}
+ F_A(p)=L+(p-t)d
+\end{equation}
+starting at zero. Use the translates by $jd$ for $0\le j\le p-t$, padding
+with zeros. They overlap or meet. If another seed gives length $Q$ at
+order $q$, and $P=F_A(p)$, then
+\begin{equation}\label{eq:product}
+ [0,PQ)\subseteq (p+q)\bigl(A\cup\{Pb:b\in C\}\bigr)
+\end{equation}
+where $C$ is the second set. Indeed, write each integer as $u+Pv$
+with $0\le u<P$ and $0\le v<Q$, as in \cite[Lemma 4.1]{S}.
+The union has at most $|A|+|C|-1$ elements. Table~\ref{tab:seeds}
+uses~\eqref{eq:extend} and~\eqref{eq:product} to cover all $2\le h\le203$.
+The minimum of $PQ-B(h)$ is $3$ at $h=2$. On $26\le h\le172$ the
+minimum is $3784$ at $h=60$. Thus~\eqref{eq:pack} is impossible.
+\end{proof}
+
+\paragraph{A smaller check at order 26.}
+The stronger bound in Proposition~\ref{prop:sharp} below permits a
+second proof using only the seed $(\{0,1,13,34\},13,260)$. Its coverage
+can be checked by the recurrence on the next page. Using it twice
+in~\eqref{eq:product} guarantees $260^2=67600$ integers, exceeding
+the bound $66627$ in~\eqref{eq:sharp}. The resulting set
+$\{0,1,13,34,260,3380,8840\}$ has first missing nonnegative integer
+$67826$. Only the product lower bound is needed.
+
+\newpage
+\subsection*{The finite verification}
+\markboth{Interval certificate}{}
+\noindent
+Table~\ref{tab:seeds} specifies the first seed by $t,L$ and the entries of
+$A$ other than $0,1$. Put $q=h-p$. A dash means $p=h$ and $Q=1$.
+In a row marked $A$, use the same seed twice with $p=\floor{h/2}$.
+For either second seed below take $p=t$.
+\[
+ U=(\{0,1\},1,2),\qquad V_d=(\{0,1,d\},d-1,2d-1).
+\]
+Compute $P,Q$ by~\eqref{eq:extend}. In each row $\Delta$ is the minimum
+of $PQ-B(h)$ over the indicated orders and $h_*$ is a minimizer.
+
+\begin{center}
+\refstepcounter{table}\label{tab:seeds}
+{\small\bfseries Table \thetable. Interval constructions for orders 2 through 203\par}
+\vspace{5pt}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r r r l c r r@{}}
+\toprule
+$h$ & $t$ & $L$ & $A\setminus\{0,1\}$ & Second & $\Delta$ & $h_*$\\
+\midrule
+\rowdata{2}{2}{21}{3, 4, 9, 11, 16}{-}{3}{2}
+\rowdata{3}{3}{52}{4, 7, 9, 20, 21}{-}{7}{3}
+\rowdata{4}{4}{103}{5, 6, 20, 29, 36}{-}{5}{4}
+\rowdata{5}{5}{203}{5, 8, 31, 50, 63}{-}{14}{5}
+\rowdata{6}{6}{344}{5, 12, 39, 95, 126}{-}{8}{6}
+\rowdata{7}{7}{586}{3, 13, 44, 124, 177}{-}{25}{7}
+\addlinespace[3pt]
+\rowdata{8}{8}{1046}{9, 14, 65, 170, 297}{-}{155}{8}
+\rowdata{9}{9}{1618}{6, 31, 48, 256, 373}{-}{260}{9}
+\rowdata{10--11}{10}{2511}{9, 31, 96, 366, 411}{-}{56}{11}
+\rowdata{12--13}{12}{5119}{6, 47, 120, 565, 946}{-}{591}{13}
+\rowdata{14--16}{14}{9749}{11, 49, 188, 810, 2109}{-}{1370}{16}
+\rowdata{17--19}{16}{17062}{15, 49, 285, 1292, 3043}{-}{512}{19}
+\rowdata{20--23}{19}{36561}{16, 87, 408, 2351, 6452}{-}{4454}{23}
+\rowdata{24--30}{24}{106889}{19, 138, 782, 5346, 13991}{-}{5331}{30}
+\midrule
+\rowdata{31--34}{26}{36950}{22, 136, 1168, 4227}{U}{7024}{31}
+\rowdata{35--42}{30}{66772}{24, 201, 1718, 7596}{U}{19474}{42}
+\rowdata{43--59}{39}{197294}{29, 300, 3671, 16677}{U}{33086}{59}
+\rowdata{60--65}{39}{31348}{30, 343, 2634}{V_{13}}{3784}{60}
+\rowdata{66--72}{41}{36807}{31, 353, 3092}{V_{16}}{43214}{72}
+\midrule
+\rowdata{73--90}{36}{3257}{27, 252}{A}{30615}{90}
+\rowdata{91--130}{45}{5961}{33, 374}{A}{889967}{130}
+\rowdata{131--203}{63}{15149}{45, 690}{A}{98029878}{131}
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent
+For example, at $h=60$ the two orders are $39$ and $21$.
+The lengths are $31348$ and $25+9\cdot13=142$, whose product
+$4\,451\,416$ exceeds $B(60)$ by $3784$.
+
+\paragraph{Independent check.}
+For each seed start with the integer $b=1$ and repeat $t$ times
+\[
+ b\ \gets\ \bigvee_{a\in A}(b\ll a).
+\]
+Here $\vee$ is bitwise OR and every shift uses the same old $b$.
+After $j$ steps bit $n$ records exactly $n\in jA$, by induction.
+Check $b\bmod 2^L=2^L-1$ and $\max A\le L$. For each order check that
+the orders suffice for both seeds, the size bound is at most seven,
+and $PQ>B(h)$. There are 202 such comparisons.
+
+\paragraph{Sources.}
+Rows 1--6 adapt S.~Schubr's \texttt{verification/sets.txt} \cite{S}
+under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+We omit $0,1$ and compute new margins. Rows 7--19 use
+\cite[pp.~11, 13--14]{CR}, adjoining zero and adding one to the endpoint.
+Rows 20--22 use \cite[p.~10]{CR} at $t=9x$ for $x=4,5,7$.
+
+\newpage
+\section{An effective diameter bound}\label{sec:effective}
+The bound $2kh^{k-1}(M-1)$ in \cite[Theorem 1.1]{S} follows by solving
+for the entries of $a$ in~\eqref{eq:pattern}. Subtracting consecutive
+equations removes the factor $M-1$ and allows us to drop one unknown.
+
+\begin{theorem}\label{thm:effective}
+Let $D_h(k)$ be finite and put $s=k-1$. Every extremal set $A$ satisfies
+\begin{equation}\label{eq:bounds}
+ \bigl(\floor{h/s}+1\bigr)^s\le M_h(k)\le h\diam A+1,
+ \qquad \diam A\le s h^{s-1}.
+\end{equation}
+\end{theorem}
+
+We use Schinzel's determinant inequality \cite{Sch}, in the form of
+\cite[Theorem 4.1]{AV} applied to the transpose. For differences of
+count vectors see also Shin \cite[Lemma 7.1]{Shin} and
+Zhang \cite[Lemma 2.4]{Zhang}. We give a proof by merging columns.
+
+\begin{lemma}\label{lem:det}
+Suppose row $i$ of a real $n\times n$ matrix is $p_i-q_i$, where
+$p_i,q_i$ are nonnegative vectors, each of coordinate sum at most $b_i$.
+Then the absolute value of the determinant is at most $\prod_i b_i$.
+\end{lemma}
+\begin{proof}
+Induct on $n$, starting with the empty determinant $1$. Put
+$B=\prod_{i=2}^n b_i$. The signed cofactors $c_j$ of the first row
+satisfy $|c_j|\le B$ by induction.
+For $j\ne l$, replace the first row by $e_j-e_l$, giving determinant
+$c_j-c_l$. Add column $j$ to column $l$ and expand along the first row.
+In the remaining matrix the two original columns have been merged.
+Adding the corresponding coordinates of $p_i$ and of $q_i$ preserves
+their mass bounds. Thus $|c_j-c_l|\le B$ as well.
+
+The interval spanned by $0,c_1,\ldots,c_n$ has length at most $B$.
+Both $p_1\cdot c$ and $q_1\cdot c$ belong to $b_1$ times this interval,
+since any unused mass may be placed at zero. Their difference is the
+determinant, hence is at most $b_1 B$ in absolute value.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:effective}]
+Fix any index $b$ and delete coordinate $b$ from each row
+$x(m+1)-x(m)$ for $0\le m<M-1$. Put $z=(a_i-a_b)_{i\ne b}$. Since each
+full difference row has coordinate sum zero, the reduced system is
+\[
+ \sum_{i\ne b}\bigl(x_i(m+1)-x_i(m)\bigr)z_i=(m+1)-m=1.
+\]
+
+These rows span $\mathbb Q^s$. Otherwise extend a nonzero rational
+annihilator by zero at $b$ and clear denominators to obtain $w\in\Z^k$.
+Then $w\cdot x(m)=c$ is constant, so $hw-c\one$ annihilates the original
+pattern. It is nonzero because $w_b=0$ and $w\ne0$. This contradicts
+rigidity.
+
+Choose $s$ independent rows, forming an integral matrix $D$ with
+$Dz=\one$. In Cramer's rule $|\det D|\ge1$. Expansion along the column
+of ones in a numerator gives $s$ minors of order $s-1$. Deleting
+coordinates from either count vector cannot increase its mass, so
+Lemma~\ref{lem:det} bounds each minor by $h^{s-1}$ in absolute value.
+Thus $|a_i-a_b|\le s h^{s-1}$ for every pair.
+
+Finally $0,M-1\in hA$ implies $M-1\le h\diam A$. For the other inequality
+put $r=\floor{h/s}+1$. If $r\ge2$, use the base-$r$ digits with
+$\{0\}\cup\{r^i:0\le i<s\}$, since $s(r-1)\le h$.
+For $r=1$ the bound is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+Proposition~\ref{prop:seven} and the pattern criterion give finiteness
+of the extremal family. Theorem~\ref{thm:effective} gives~\eqref{eq:seven}
+with $s=6$. More explicitly, $0\in hA$ implies $\min A\le0\le\max A$,
+so every extremal set is contained in $[-6h^5,6h^5]$.
+Since $\diam A\ge1$,
+\[
+ (h/6)^6<(\floor{h/6}+1)^6\le h\diam A+1\le2h\diam A.\qedhere
+\]
+\end{proof}
+
+\newpage
+\section{Short equalities and the interval endpoint}\label{sec:relations}
+Call $\lambda\in\Z^k$ a \emph{balanced relation} on $A$ if
+$\lambda\cdot\one=\lambda\cdot a=0$. Its mass is the sum of its positive
+coordinates, equivalently the number of summands on either side of the
+corresponding equality after cancellation.
+
+\begin{proposition}\label{prop:relations}
+Suppose $D_h(k)$ is finite and $A$ is extremal. Let $s=k-1$, and suppose
+$A$ admits $r$ linearly independent balanced relations of masses
+$d_1,\ldots,d_r$. Then $r\le s-1$ and
+\begin{equation}\label{eq:relations}
+ \diam A\le (s-r)h^{s-r-1}\prod_{i=1}^r d_i .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Over $\mathbb Q$ the two conditions on a balanced relation are independent since
+$a$ is nonconstant. Take $a_b=\min A$. Deleting coordinate $b$ is
+injective on the zero-sum subspace, so the $r$ reduced relations
+remain independent. They vanish on $z=(a_i-a_b)_{i\ne b}$. Complete
+them to a square system using $s-r$ of the adjacent rows from the
+proof of Theorem~\ref{thm:effective}.
+
+The right-hand side now has $r$ zeros and $s-r$ ones. Only $s-r$
+terms survive in each Cramer numerator. Each corresponding minor retains
+all $r$ relation rows and exactly $s-r-1$ adjacent rows. By
+Lemma~\ref{lem:det} its absolute value is at most
+$h^{s-r-1}\prod_i d_i$. The denominator is a nonzero integer.
+\end{proof}
+
+For comparison, Shin \cite[Theorem 7.2]{Shin} obtains the same expression
+with successive relation degrees for the diameter of an integer model
+preserving comparisons between short sums. Zhang \cite{Zhang} studies
+models preserving short equalities and the order of the elements.
+Such models may change the gaps between consecutive sums. Here those
+gaps are one on $[0,M)$, and rigidity turns them into a full-rank
+system for the original set. In particular, if the $r$ masses are
+at most $h$, then $\diam A\le(s-r)h^{s-1}$ for that set.
+
+\subsection*{Comparison with the extremal endpoint}
+\begin{corollary}\label{cor:eventual}
+Let $s=k-1$. If $h\ge s^{s+1}$, then $D_h(k)$ is finite and every
+extremal set satisfies
+\[
+ \diam A\le s h^{s-1}\le M_h(k)-1 .
+\]
+In particular, at each fixed cardinality all extremal diameters have
+order $h^{k-2}$ as $h\to\infty$.
+\end{corollary}
+\begin{proof}
+The radix construction gives
+\[
+ M_h(k)\ge(\floor{h/s}+1)^s>(h/s)^s\ge s h^{s-1}.
+\]
+For $k\ge3$, a flat pattern would imply by~\eqref{eq:pack} that
+\[
+ M_h(k)\le\binom{h+s-1}{s-1}
+ =\prod_{i=1}^{s-1}\frac{h+i}{i}
+ \le h^{s-1}\prod_{i=1}^{s-1}\frac{1+i}{i}
+ =s h^{s-1}.
+\]
+For $k=2$, Lemma~\ref{lem:blocks} already precludes a flat pattern.
+Apply Theorem~\ref{thm:effective} in either case.
+\end{proof}
+
+This answers Question~2 of \cite{S} for every fixed $k$ and all
+sufficiently large $h$. The threshold above is only sufficient.
+For seven elements, finiteness and~\eqref{eq:seven} hold well below it.
+
+\newpage
+\section{A stronger restriction on flat patterns}\label{sec:sharp}
+The argument of Lemma~\ref{lem:blocks} has a further consequence.
+It improves the leading coefficient in the upper bound for a flat
+pattern from $1/2$ to $1/3$ of the elementary simplex count. This
+refinement is independent of the interval certificate.
+
+\begin{proposition}\label{prop:sharp}
+For $k\ge3$, a flat extremal pattern implies
+\begin{equation}\label{eq:sharp}
+ M_h(k)\le \sum_{j=0}^{\floor{h/3}}\binom{h-3j+k-3}{k-3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first show that the values of a nonzero annihilator cannot consist
+of exactly three equally spaced integers. Otherwise normalize these
+values to labels $z_i\in\{0,1,2\}$, so $z\cdot x(m)=c$ is independent
+of $m$. Write $P_j$ for the residues modulo $h$ represented by all
+$h$-term sums of the $a_i$ whose labels total $j$. We have $P_c=G$,
+where $G=\Z/h\Z$, but
+\begin{equation}\label{eq:neighbors}
+ P_{c-1}\ne G,\qquad P_{c+1}\ne G .
+\end{equation}
+Indeed, changing $a_i$ to $a_i+N(hz_i-c)$ preserves each chosen
+representation. It shifts any sum in a neighboring layer by $\pm hN$,
+so one congruent to $M$ could be made equal to $M$, a contradiction.
+
+Reflecting the labels if needed, assume $0<c\le h$, using also that
+every coordinate occurs. If $c=h$, the change $a_i\mapsto a_i+N(z_i-1)$
+preserves the pattern and can make a label-$0$ entry coincide with a
+label-$1$ entry. This is impossible by the pattern criterion.
+
+Write $c=2d+e$ with $e\in\{0,1\}$, and put $a'=h-c\ge1$.
+Let $X,Y,Z$ be the residue sets for the three labels in increasing
+order and put $V=(X+Z)\cup(Y+Y)$. There are $a'$ more zeros
+than twos. Pair each two with a zero, then pair the ones, to obtain
+\[
+ P_c=a'X+eY+dV=S+X,\qquad S=(a'-1)X+eY+dV .
+\]
+We have $S\ne G$, since $S+Y\subseteq P_{c+1}$. The missing copy of
+$X$ in $S$ will force growth at every step in its construction.
+
+Build $S$ by adding its summands, starting at $\{0\}$. For any partial
+sumset $T$, one has $|T+X|>|T|$. Equality would give $T+X=T+x$ for
+$x\in X$, and then $S+X=S+x$, a contradiction. A step adding $Y$
+also increases cardinality by at least one. Otherwise in the full
+sum for $P_c$ we could replace that step by a single element of $X$,
+giving a translate of $G$ inside $P_{c-1}$.
+
+Each $V$ step increases cardinality by at least two. Fix $z\in Z$.
+We have $T+V\supseteq T+X+z$, and the latter has at least $|T|+1$
+elements. If growth were only one, equality of the sets would allow
+us to use $X+z$ at that step. Replacing $z$ by an element of $Y$
+would again make $P_{c-1}=G$. Thus
+$|S|\ge1+(a'-1)+e+2d=h$, contradicting $S\ne G$.
+
+Consequently one can choose three coordinates with values $p<q<r$
+of the annihilator for which $2q\ne p+r$. For four or more levels
+take the extremes and any interior level other than their midpoint.
+Fix the other $k-3$ coordinates. Differences between two rows satisfy
+\[
+ (q-p)\Delta x_q+(r-p)\Delta x_r=0 ,
+\]
+where the subscripts refer to the three chosen coordinates.
+Thus $\Delta x_q$ is a multiple of $D=(r-p)/\gcd(q-p,r-p)$. One has
+$D\ge3$, since $0<q-p<r-p$ and $D=2$ would give $2q=p+r$.
+Equal quotients $\floor{x_q/3}$ force $|\Delta x_q|<3$, hence all three
+differences vanish. For quotient $j$ the other $k-3$ counts sum to at
+most $h-3j$, giving~\eqref{eq:sharp} by stars and bars. One may equally
+use $\floor{h/D}$ and $h-Dj$, keeping $k-3$ unchanged.
+\end{proof}
+
+\newpage
+\section{Comparison of the counting bounds}\label{sec:comparison}
+For $k\ge3$, put $F(t)=\binom{t+k-3}{k-3}$ for $t\ge0$.
+Write $B_k(h)$ for the integer part of half the right side
+of~\eqref{eq:pack}, so that $B_7(h)=B(h)$. Let $S_3(h,k)$ denote the
+right side of~\eqref{eq:sharp}. We compare both bounds with $R(h,k)$
+from \cite[\S3]{S}. This comparison is separate from the proof of
+Theorem~\ref{thm:seven}.
+
+\begin{proposition}\label{prop:comparison}
+For $k\ge3$ and $h\ge2$,
+\[
+ B_k(h)<R(h,k)\quad\Longleftrightarrow\quad h\ge k,
+ \qquad S_3(h,k)+F(h-2)\le R(h,k).
+\]
+In particular, the quotient bound is strictly smaller than $R(h,k)$
+throughout this range.
+\end{proposition}
+\begin{proof}
+Schubr's recurrence has initial values $R(h,2)=1$ and
+$R(2,k)=1+\binom{k-1}{2}$. For $h,k\ge3$ it reads
+$R(h,k)=R(h-1,k)+R(h,k-1)$. Pascal's identity gives
+\begin{equation}\label{eq:closed}
+ R(h,k)=\binom{h+k-4}{k-2}+\binom{h+k-3}{k-3}
+       = F(h)+\sum_{t=0}^{h-2}F(t).
+\end{equation}
+Indeed, the binomial expression agrees with the initial row and with
+$R(h,3)=h$. For larger arguments it satisfies the recurrence term by
+term. The second equality follows by summing Pascal's identity.
+
+Set $n=h+k-4$ and $m=k-3$. Subtracting the right side of
+\eqref{eq:pack} from $2R(h,k)$ gives
+$\binom{n}{m+1}-\binom{n}{m}$. The ratio of the first binomial
+coefficient to the second is $(h-1)/(k-2)$. As $R(h,k)$ is an
+integer, taking the floor in $B_k(h)$ proves the first assertion.
+
+The terms of $S_3(h,k)$ are $F(h),F(h-3),F(h-6),\ldots$ down to
+nonnegative arguments. All occur in~\eqref{eq:closed}, which also
+contains $F(h-2)>0$. This proves the second assertion.
+\end{proof}
+
+\paragraph{Leading constants.}
+For fixed $k$, the elementary count is
+$T=\binom{h+k-2}{k-2}=\sum_{t=0}^h F(t)$.
+The three sums over residue classes modulo $3$ differ pairwise by at
+most $F(h)$, by interlacing their terms and using monotonicity.
+Thus $S_3(h,k)=T/3+O(F(h))$ and $B_k(h)=T/2+O(F(h))$.
+Here $F(h)/T=(k-2)/(h+k-2)$ tends to zero.
+
+\paragraph{Why extremality matters.}
+For $h=26$ and $k=7$, the interior slice $x_1=1$ of
+$x_1+\cdots+x_7=26$ contains $\binom{30}{5}=142506$ nonnegative
+integer points. This exceeds both $B(26)=98658$ and $S_3(26,7)=66627$.
+Lemma~\ref{lem:blocks} excludes precisely this sort of obstruction
+for an extremal pattern. Neither of our two estimates is asserted
+for arbitrary interior slices.
+
+\paragraph{Remaining questions.}
+Theorem~\ref{thm:seven}
+gives a finite search region but leaves the exact set $D_h(7)$ and
+its largest member undetermined. Whether $\diam A\le M_h(7)-1$
+holds for every $h\ge2$ is a further question.
+Corollary~\ref{cor:eventual} gives this inequality for $h\ge6^7$.
+
+\newpage
+\section*{Verification and methods}
+\pdfbookmark[1]{Verification and methods}{verification}
+\markboth{Verification and references}{}
+The companion development uses Lean 4.36.0 and Mathlib. Under
+\texttt{Nathanson19.Original}, the predicate \texttt{through} quantifies
+over integers in $[0,n]$ and uses words of length $h$.
+The definition \texttt{spectrum} uses the largest absolute pairwise
+difference. The equivalences with the recursive sumset, the extremal
+predicate and the diameter used in the proof are checked in
+\texttt{Specification}.
+
+\begin{center}\small
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Result & Lean declaration in \texttt{Original} & Module\\
+\midrule
+Theorem~\ref{thm:seven} & \texttt{seven\_original} & \texttt{Specification}\\
+Lemma~\ref{lem:blocks} & \texttt{block\_lemma} & \texttt{PaperLemmas}\\
+Propositions~\ref{prop:packing}, \ref{prop:sharp} & \texttt{packing\_formulas} & \texttt{PaperLemmas}\\
+Proposition~\ref{prop:seven} & \texttt{seven\_threshold} & \texttt{PaperLemmas}\\
+Table~\ref{tab:seeds} and order 26 & \texttt{table\_minima}, \texttt{gap\_small\_product} & \texttt{Examples}\\
+Theorem~\ref{thm:effective} & \texttt{effective\_original} & \texttt{Specification}\\
+Proposition~\ref{prop:relations} & \texttt{full\_relations} & \texttt{PaperLemmas}\\
+Corollary~\ref{cor:eventual} & \texttt{eventual\_original} & \texttt{Specification}\\
+Proposition~\ref{prop:comparison} & \texttt{two\_tag\_comparison}, \texttt{three\_tag\_comparison} & \texttt{Thresholds}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent
+The proof uses the integer case of Lemma~\ref{lem:det}. The theorem
+\texttt{Nathanson19.Bits.reach\_iff} verifies the bit recurrence.
+The module \texttt{Seven} checks the seed coverage and all 202 orders
+by kernel reduction. The separate scripts \texttt{check\_table.py} and
+\texttt{review\_pdf.py} recompute the table from the source and the
+typeset PDF, respectively. Neither script supplies a premise to Lean.
+
+\paragraph{AI disclosure.}
+OpenAI's Codex was used extensively in the mathematical research,
+including the search for constructions, the development of arguments
+and the literature review. It also produced the Lean formalization,
+the verification scripts and the English text. The automated checks
+establish the formal statements under the stated definitions. They do
+not establish priority or constitute independent human peer review.
+
+
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{9}\small
+\markboth{Verification and references}{}
+\bibitem{AV} S.~Akhtari and J.~D.~Vaaler,
+\emph{Heights, regulators and Schinzel's determinant inequality},
+Acta Arith. \textbf{172} (2016), 285--298.
+\doi{10.4064/aa8253-1-2016}.
+\bibitem{CR} M.~F.~Challis and J.~P.~Robinson,
+\emph{Some extremal postage stamp bases},
+J. Integer Seq. \textbf{13} (2010),
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL13/Challis/challis6.html}{Article 10.2.3}.
+\bibitem{N} M.~B.~Nathanson,
+\emph{Problems in additive number theory, VII: The structure of
+additive $h$-bases for $n$}, preprint (2026). \arxiv{2605.26425v3}.
+\bibitem{Sch} A.~Schinzel,
+\emph{An inequality for determinants with real entries},
+Colloq. Math. \textbf{38} (1978), 319--321.
+\doi{10.4064/cm-38-2-319-321}.
+\bibitem{S} S.~Schubr,
+\emph{Diameters of extremal additive $h$-bases},
+\href{https://research.luminaryoddities.org/LO-2026-0703/v/1}{Luminary Research Archive,
+LO-2026-0703}, ed.~1, 22 December 2026. Preprint and accompanying data,
+\doi{10.5281/zenodo.25541725}.
+\bibitem{Shin} H.~Shin,
+\emph{Iterated-sumset spectra: The complete exponent law and its rank geometry},
+preprint (2026). \arxiv{2609.01690v1}.
+\bibitem{Zhang} E.~Zhang,
+\emph{Sharp order-preserving integer models for short additive equalities},
+preprint (2026). \arxiv{2609.08915v2}.
+\end{thebibliography}
+\end{document}

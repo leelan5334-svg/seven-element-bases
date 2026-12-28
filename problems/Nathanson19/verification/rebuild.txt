@@ -1,0 +1,233 @@
+Started UTC 2026-12-27T12:19:46+00:00
+Python 3.12.14
+PASS Lean seed table agrees with the 22 source rows.
+  2..  2  minimum margin=         3 at h=2
+  3..  3  minimum margin=         7 at h=3
+  4..  4  minimum margin=         5 at h=4
+  5..  5  minimum margin=        14 at h=5
+  6..  6  minimum margin=         8 at h=6
+  7..  7  minimum margin=        25 at h=7
+  8..  8  minimum margin=       155 at h=8
+  9..  9  minimum margin=       260 at h=9
+ 10.. 11  minimum margin=        56 at h=11
+ 12.. 13  minimum margin=       591 at h=13
+ 14.. 16  minimum margin=      1370 at h=16
+ 17.. 19  minimum margin=       512 at h=19
+ 20.. 23  minimum margin=      4454 at h=23
+ 24.. 30  minimum margin=      5331 at h=30
+ 31.. 34  minimum margin=      7024 at h=31
+ 35.. 42  minimum margin=     19474 at h=42
+ 43.. 59  minimum margin=     33086 at h=59
+ 60.. 65  minimum margin=      3784 at h=60
+ 66.. 72  minimum margin=     43214 at h=72
+ 73.. 90  minimum margin=     30615 at h=90
+ 91..130  minimum margin=    889967 at h=130
+131..203  minimum margin=  98029878 at h=131
+PASS witnesses.csv agrees, all columns checked without overwriting it.
+Tail coefficients at r=35+s, ascending: 2994893160 13901378076 1923928020 107808360 3029760 42624 240
+PASS 22 ranges, 202 orders, 26 distinct seeds verified by two methods.
+Interval certificates supply lower bounds on coverage only.
+Elapsed seconds 0.376
+PASS 22 printed rows, 26 distinct seeds, 202 orders, all minima and minimizers.
+Minimum (margin, h) on [2,203]: (3, 2)
+Minimum (margin, h) on [26,172]: (3784, 60)
+PASS printed table matches every seed, order allocation and range in the CSV.
+PASS separate example at h = 25, 26, 27 and all quoted thresholds.
+PASS four-element factor and quotient comparison 66627 < 67600.
+PASS radix comparison at r = 35.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Checked all 9 manifest revisions.
+Fresh project object directory: .build\clean-y4fyg4fe
+Search path: empty output directory followed only by locked dependency libraries.
+Compiler flags: -j2 -DwarningAsError=true. No pre-existing project objects.
+PASS Nathanson19.lean  4.09s  SHA256 d83be4967bbc86280bb32f21273d0fa0e89ca15033fbe11e9d4d18b226ac9b1f
+PASS Rigidity.lean  4.39s  SHA256 36430d744f6a9cc33b79e3e467804154072b96c18c38c99afe4586768e2706e6
+PASS Adjacent.lean  5.56s  SHA256 6110f450b0515b87fac85f579700bd83b946540ccbb2bad716d93809906a0b6d
+PASS BitCover.lean  4.17s  SHA256 38c7edf683229ce8feadc1a90f70f9441afdb77bfe3e8e9282a8cd8b39c00223
+PASS Compression.lean  4.90s  SHA256 70882bdb8200c8282d402057e0baff4c222792069dffa038ef7580ce59f7c914
+PASS Construction.lean  4.32s  SHA256 d9e2b0a1dbe0e06f94d2df6cdc5eed4d631f0cd4cfdb015f06768e919d3e759b
+PASS TwoLevels.lean  4.92s  SHA256 2bc35ed122ce1c6bcd6b53615c792a61137506d79e9d8384a94506a1b32b5dc5
+PASS Criterion.lean  5.06s  SHA256 1c2555941330cfec43f1e7424c871bb82c3afefe9135507c34650199ce420e35
+PASS DifferenceDet.lean  5.36s  SHA256 e885e6495b1e8df40d2203afa7ecf47a1fe974f62311526068836fe1f505946c
+PASS Rows.lean  4.54s  SHA256 fceca653227037afb55775b5d90006e39be34016acba6b7c1f9839c6d29d88f8
+PASS Seeds.lean  4.60s  SHA256 918c5f5a0f7d3a44626a3fbcd14619b19ceb8e58cf6e70c48616bd52118b715b
+PASS Order26.lean  4.54s  SHA256 227882204a46fb949b6a2475440aaef4ed644799eb7a10d971ac334805b4368e
+PASS Seven.lean  5.22s  SHA256 c6ab7913b43c2818c17b6f4b3d4925276f01e8b8bb58a8cdf4fb51ae2d79fc54
+PASS Quantitative.lean  5.24s  SHA256 f8dd6ab42afea9a3021b6b17d0f1333a52807b43563707f8d37608e879d9185e
+PASS Eventual.lean  5.20s  SHA256 686e06c0a89d6643873e7b9b0f3f432055507ac99916ec8503dfb857be949f1b
+PASS ThreeLevels.lean  5.45s  SHA256 f94b551a770bdcb1fcded96da0318f7726e16da4fdca3fe7c60275404d56e73a
+PASS SharpPacking.lean  5.11s  SHA256 cbaa5e85d735b9962cf3c88bd52111b70063e883473c3f0e76980af64caa5618
+PASS SmallWitness.lean  4.52s  SHA256 3824d664bc4d78609b07bc5221d006e2b0b23b46b13454b1c3297f42647367e1
+PASS Relations.lean  5.38s  SHA256 1580d596cf13aa5e3bf69c9c152e5605349eff988d29dfbc48481ce2632b9f92
+PASS Specification.lean  5.25s  SHA256 3726f2b29c00822014058ff8ecb2e0121910dded4bcd34aae0e7554643191c11
+'Nathanson19.Original.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.through_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.available_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.endpoint_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.endpoint_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.best_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.mem_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.seven_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.effective_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.eventual_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nathanson19.Original.seven_original (h : ℕ) (hh : 2 ≤ h) :
+  {A | Nathanson19.Original.best 7 h A}.Nonempty ∧
+    {A | Nathanson19.Original.best 7 h A}.Finite ∧
+      (Nathanson19.Original.spectrum 7 h).Nonempty ∧
+        (Nathanson19.Original.spectrum 7 h).Finite ∧
+          ∀ d ∈ Nathanson19.Original.spectrum 7 h, (h / 6 + 1) ^ 6 ≤ h * d + 1 ∧ d ≤ 6 * h ^ 5
+Nathanson19.Original.effective_original {h s d : ℕ} (hh : 0 < h) (hf : (Nathanson19.Original.spectrum (s + 1) h).Finite)
+  (hd : d ∈ Nathanson19.Original.spectrum (s + 1) h) :
+  (h / s + 1) ^ s ≤ Nathanson19.Original.endpoint (s + 1) h + 1 ∧
+    Nathanson19.Original.endpoint (s + 1) h + 1 ≤ h * d + 1 ∧ d ≤ s * h ^ (s - 1)
+Nathanson19.Original.eventual_original {h s : ℕ} (hs : 0 < s) (hbig : s ^ (s + 1) ≤ h) :
+  (Nathanson19.Original.spectrum (s + 1) h).Finite ∧
+    ∀ d ∈ Nathanson19.Original.spectrum (s + 1) h,
+      d ≤ s * h ^ (s - 1) ∧ s * h ^ (s - 1) ≤ Nathanson19.Original.endpoint (s + 1) h
+PASS PaperLemmas.lean  5.50s  SHA256 eb79aae2d8694f06028142a198f2e937cc2017580a67f6a23a8f1422829702ea
+'Nathanson19.Original.block_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.packing_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.seven_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.full_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.seven_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nathanson19.Original.seven_scale {h : ℕ} (hh : 2 ≤ h) {d : ℕ} (hd : d ∈ Nathanson19.Original.spectrum 7 h) :
+  h ^ 5 < 93312 * d ∧ d ≤ 6 * h ^ 5
+Nathanson19.Original.block_lemma {k h L : ℕ} (hk : 2 ≤ k) (hh : 0 < h) (hp : 0 < L) (a : Fin k → ℤ)
+  (x : Fin L → Fin k → ℕ) (hw : ∀ (m : Fin L), ∑ i, x m i = h) (hv : ∀ (m : Fin L), ∑ i, ↑(x m i) * a i = ↑↑m)
+  (hm : ∀ (B : Finset ℤ), B.card = k → ¬Nathanson19.Covers B h (L + 1)) (I : Finset (Fin k)) (hi : I.Nonempty)
+  (ho : Iᶜ.Nonempty) (n : ℕ) : ¬∀ (m : Fin L), ∑ i ∈ I, x m i = n
+Nathanson19.Original.packing_formulas {k h L : ℕ} (P : Nathanson19.FlatPattern k h L) (hk : 3 ≤ k) (hh : 0 < h) :
+  2 * L ≤ (h + k - 2).choose (k - 2) + (h + k - 3).choose (k - 3) ∧
+    L ≤ ∑ j ∈ Finset.range (h / 3 + 1), (h - 3 * j + k - 3).choose (k - 3)
+Nathanson19.Original.seven_threshold {h : ℕ} (hh : 2 ≤ h) :
+  (h + 1) * (h + 2) * (h + 3) * (h + 4) * (h + 10) / 240 < Nathanson19.Original.endpoint 7 h + 1
+Nathanson19.Original.full_relations {h s r : ℕ} (hs : 0 < s) (hh : 0 < h)
+  (hf : (Nathanson19.Original.spectrum (s + 1) h).Finite) (a : Fin (s + 1) → ℤ)
+  (ha : Nathanson19.Original.best (s + 1) h (Finset.image a Finset.univ))
+  (hmin : ∀ (i : Fin (s + 1)), a (Fin.last s) ≤ a i) (E : Fin r → Fin (s + 1) → ℤ) (hi : LinearIndependent ℤ E)
+  (hz : ∀ (i : Fin r), ∑ j, E i j = 0) (hv : ∀ (i : Fin r), ∑ j, E i j * a j = 0) :
+  r ≤ s - 1 ∧
+    Nathanson19.diameter (Finset.image a Finset.univ) ≤
+      (s - r) * h ^ (s - r - 1) * ∏ i, Nathanson19.Original.positiveMass (E i)
+PASS Thresholds.lean  5.16s  SHA256 1a2ea2a400fd0969d4c65e17b664506856514ecbd48d537407cf3bd3138ac5c6
+'Nathanson19.Original.recurrence_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.two_tag_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.three_tag_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nathanson19.Original.two_tag_comparison {h k : ℕ} (hh : 2 ≤ h) (hk : 3 ≤ k) :
+  Nathanson19.pairCap k h / 2 < Nathanson19.threshold h k ↔ k ≤ h
+Nathanson19.Original.three_tag_comparison {h k : ℕ} (hh : 2 ≤ h) (hk : 3 ≤ k) :
+  Nathanson19.sliceCap 3 k h + (h + k - 5).choose (k - 3) ≤ Nathanson19.threshold h k ∧
+    Nathanson19.sliceCap 3 k h < Nathanson19.threshold h k
+PASS Examples.lean  4.99s  SHA256 acff2293bd48be507e023b9f556343475891e56a3a7c552c6f64f58f750915d2
+'Nathanson19.Original.gaps_25_to_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.gap_small_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.gap_table_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.numbers_26_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Original.table_minima' depends on axioms: [propext, Quot.sound]
+'Nathanson19.Original.example_60' does not depend on any axioms
+Nathanson19.Original.gap_small_product : Nathanson19.Original.firstGap [0, 1, 13, 34, 260, 3380, 8840] 26 67826
+PASS WeightMerge.lean  4.69s  SHA256 c0741cc5130e2e06d316923c9e04c5aa82af6d98d05e4e72817e2b54b19cb750
+PASS Audit.lean  3.63s  SHA256 47e1eafd5f16f1165c157487281c15df280514166a1a4430c32b19b9b24d4ca4
+'Nathanson19.zero_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.threshold_step' does not depend on any axioms
+'Nathanson19.threshold_26' does not depend on any axioms
+'Nathanson19.bounded_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nathanson19.bounded_of_certificate {h L : ℕ} {A : Finset ℤ} (criterion : Nathanson19.SliceCriterion h)
+  (size : A.card = 7) (cover : Nathanson19.Covers A h L) (large : Nathanson19.threshold h 7 < L) :
+  Nathanson19.BoundedDiameters h
+Nathanson19.NextTarget : Prop
+PASS MainAudit.lean  4.98s  SHA256 90643e3da328ad8fcbf453c5c4e7884c16fe7270344c98b7a0915173c016510a
+'Nathanson19.exists_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.exists_flatPattern_of_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.full_sum_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.FlatPattern.no_constant_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.FlatPattern.three_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Packing.three_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.bounded_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.pairCap_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Bits.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Bits.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.witness26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.bounded_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.nextTarget_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Covers.prolong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Covers.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.HasInterval.radix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.sevenSeeds_valid' depends on axioms: [propext, Quot.sound]
+'Nathanson19.sevenRows_cover' does not depend on any axioms
+'Nathanson19.seven_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.seven_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.seven_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.seven_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.seven_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.FlatPattern.non_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Packing.period_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.FlatPattern.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.bounded_of_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Packing.mixed_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Packing.code_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.isEmpty_flatPattern_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.adjacent_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.DifferenceDet.det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.DifferenceDet.solution_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.effective_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.diameter_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.diameter_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.seven_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.seven_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.seven_extremals_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.seven_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.simplex_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.pairCap_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.radix_beats_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.eventual_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.eventual_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.small_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.small_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.bounded_26_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Adjacent.select_rows_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.DifferenceDet.det_bound_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Relations.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.Relations.complete_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nathanson19.relation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nathanson19.witness26 :
+  Nathanson19.Covers (Nathanson19.Bits.values [0, 1, 19, 157, 896, 5656, 19313]) 26 149097 ∧
+    149097 ∉ Nathanson19.sums (Nathanson19.Bits.values [0, 1, 19, 157, 896, 5656, 19313]) 26
+Nathanson19.bounded_26 : Nathanson19.BoundedDiameters 26
+Nathanson19.bounded_of_packing {k h M : ℕ} (hh : 0 < h) {A : Finset ℤ} (ha : A.card ≤ k) (hc : Nathanson19.Covers A h M)
+  (hm : h ≤ M) (hl : Nathanson19.pairCap k h < 2 * M) : Nathanson19.BoundedDiametersOf k h
+Nathanson19.bounded_of_sharp {k h M : ℕ} (hk : 3 ≤ k) (hh : 0 < h) {A : Finset ℤ} (ha : A.card ≤ k)
+  (hc : Nathanson19.Covers A h M) (hm : h ≤ M) (hl : Nathanson19.sliceCap 3 k h < M) :
+  Nathanson19.BoundedDiametersOf k h
+Nathanson19.seven_bounded (h : ℕ) (hh : 2 ≤ h) : Nathanson19.BoundedDiameters h
+Nathanson19.effective_bound {k h : ℕ} {A : Finset ℤ} (hh : 0 < h) (hb : Nathanson19.BoundedDiametersOf (k + 1) h)
+  (ha : Nathanson19.ExtremalOf (k + 1) h A) {x y : ℤ} (hx : x ∈ A) (hy : y ∈ A) : |x - y| ≤ ↑k * ↑h ^ (k - 1)
+Nathanson19.seven_classification (h : ℕ) (hh : 2 ≤ h) :
+  {A | Nathanson19.Extremal7 h A}.Nonempty ∧
+    {A | Nathanson19.Extremal7 h A}.Finite ∧
+      ∀ (A : Finset ℤ),
+        Nathanson19.Extremal7 h A →
+          (h / 6 + 1) ^ 6 ≤ h * Nathanson19.diameter A + 1 ∧ Nathanson19.diameter A ≤ 6 * h ^ 5
+Nathanson19.eventual_endpoint {s h : ℕ} {A : Finset ℤ} (hs : 0 < s) (ht : s ^ (s + 1) ≤ h)
+  (ha : Nathanson19.ExtremalOf (s + 1) h A) :
+  Nathanson19.diameter A ≤ s * h ^ (s - 1) ∧ Nathanson19.Covers A h (Nathanson19.diameter A + 1)
+Nathanson19.bounded_26_small : Nathanson19.BoundedDiameters 26
+Nathanson19.relation_bound {s r h : ℕ} (hh : 0 < h) (hb : Nathanson19.BoundedDiametersOf (s + 1) h)
+  (a : Fin (s + 1) → ℤ) (ha : Nathanson19.ExtremalOf (s + 1) h (Finset.image a Finset.univ)) (E : Fin r → Fin s → ℤ)
+  (d : Fin r → ℕ) (hi : LinearIndependent ℤ E) (he : ∀ (i : Fin r), Nathanson19.DifferenceDet.Cost (d i) (E i))
+  (hez : ∀ (i : Fin r), (E i ⬝ᵥ fun j => a j.castSucc - a (Fin.last s)) = 0) (j : Fin s) :
+  |a j.castSucc - a (Fin.last s)| ≤ ↑(s - r) * ((∏ i, ↑(d i)) * ↑h ^ (s - r - 1))
+@[expose] def Nathanson19.Extremal7 : ℕ → Finset ℤ → Prop :=
+fun h A =>
+  A.card = 7 ∧ ∃ L, 0 < L ∧ Nathanson19.Covers A h L ∧ ∀ (B : Finset ℤ), B.card = 7 → ¬Nathanson19.Covers B h (L + 1)
+@[expose] def Nathanson19.BoundedDiameters : ℕ → Prop :=
+fun h => ∃ D, ∀ (A : Finset ℤ), Nathanson19.Extremal7 h A → ∀ x ∈ A, ∀ y ∈ A, x - y ≤ ↑D
+@[expose] def Nathanson19.diameter : Finset ℤ → ℕ :=
+fun A => if hA : A.Nonempty then (A.max' hA - A.min' hA).toNat else 0
+PASS 26 Lean modules, 84 axiom reports, allowed subset of [propext, Classical.choice, Quot.sound].
+PASS all integer extremal seven-element bases, every h >= 2; diameter <= 6*h^5.
+Total 127.77s
+Finished UTC 2026-12-27T12:21:54+00:00

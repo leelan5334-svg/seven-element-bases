@@ -1,0 +1,14 @@
+PASS source-by-source comparison to the staged revision. No existing local Lake outputs.
+Running lake --version
+PASS --version after 0.09 s
+Running lake build
+PASS build after 125.05 s
+Running lake env lean -j2 -DwarningAsError=true Audit.lean
+PASS Audit.lean after 5.53 s
+Running lake env lean -j2 -DwarningAsError=true MainAudit.lean
+PASS MainAudit.lean after 6.78 s
+Running lake env lean -j2 -DwarningAsError=true Thresholds.lean
+PASS Thresholds.lean after 6.88 s
+Running lake env lean -j2 -DwarningAsError=true Examples.lean
+PASS Examples.lean after 6.72 s
+PASS 24 mathematical modules built by Lake, two separate audit drivers, manifest unchanged.

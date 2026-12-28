@@ -1,0 +1,5 @@
+PASS fixed counts: 2508 signed-set/order pairs, 2357 explicit extensions, 427 with both parts used, 160 with collisions.
+PASS ternary exchange: 283583 nonempty labelled residue triples modulo 2..6, 2617018 full noncentral interior layers. Arbitrary overlaps included.
+PASS affine slices: 480 profiles, 17070 nonempty fibers, 368784 tagged images, 15893 non-midpoint fibers.
+PASS determinant bound: 4000 matrices up to 8 by 8, 295 saturations, 9282 mixed Cramer numerators.
+Finite stress tests only. The universal claims use separate proofs.
