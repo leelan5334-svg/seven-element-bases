@@ -22,3 +22,11 @@ $$
 在仓库根目录执行 `python -B -X utf8 tools/check_package.py` 可离线核对清单与两个 26 阶例子。一般证明使用 Lean 4.36.0，另有 84 项具名声明的检查程序复验。
 
 本工作推进了 [Nathanson 问题 19](https://arxiv.org/abs/2605.26425v3) 的整数版本。既有数据、许可证和改动见 [SOURCES.md](problems/Nathanson19/SOURCES.md)。研究、证明和软件工作有 AI 参与。这里不主张已完成一般情形、通过同行评审或获得首创性认定。
+
+## 使用许可与署名
+
+原创代码和 Lean 证明采用 [Apache-2.0](LICENSE)，原创论文、图表与说明采用 [CC BY 4.0](legal/CC-BY-4.0.txt)。两者都允许商用、修改和再分发。第三方材料沿用原许可。
+
+> [seven-element-bases](https://github.com/leelan5334-svg/seven-element-bases) · 七元素极值加法基的直径 · 未修改
+
+改编时请将“未修改”换成“已修改”并简述改动。参见[署名示例与第三方来源](ATTRIBUTION.md)、[代码署名声明](NOTICE)和[引用信息](CITATION.cff)。

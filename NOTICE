@@ -1,0 +1,18 @@
+seven-element-bases — 七元素极值加法基的直径
+https://github.com/leelan5334-svg/seven-element-bases
+
+This is the upstream project's attribution notice. The reference version
+is the original, unmodified release of this project. This description
+does not state the modification status of a downstream copy.
+
+Original software and Lean proofs are licensed under Apache-2.0 (LICENSE).
+Original papers, figures and documentation are licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+For credit examples and scope, see ATTRIBUTION.md.
+
+Table 1, rows 1–6, adapt data from Scott Schubr, Diameters of extremal
+additive h-bases, edition 1, https://doi.org/10.5281/zenodo.25541725
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The presentation
+and reported margins have changed. Numerical constructions also draw on
+M. F. Challis and J. P. Robinson, Some extremal postage stamp bases.
+See problems/Nathanson19/SOURCES.md for details and further credits.

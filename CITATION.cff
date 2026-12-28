@@ -1,0 +1,7 @@
+cff-version: "1.2.0"
+message: "Please credit seven-element-bases, link to https://github.com/leelan5334-svg/seven-element-bases and indicate whether you made changes. See ATTRIBUTION.md for examples."
+type: "software"
+title: "七元素极值加法基的直径 (seven-element-bases)"
+authors: [{"name": "seven-element-bases"}]
+repository-code: "https://github.com/leelan5334-svg/seven-element-bases"
+url: "https://github.com/leelan5334-svg/seven-element-bases"
